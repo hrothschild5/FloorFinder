@@ -5,8 +5,8 @@ Person A = `____` (GitHub `____`). Person B = `____` (GitHub `____`).
 ## How the split works
 
 - **Both people build Project 2.** In each stage, A and B build different pieces in parallel, then meet at a **merge checkpoint** to integrate, demo, and explain each other's code.
-- **Ownership:** A owns 5 tasks and B owns 6. P2-12 is shared. Counting Project 1, it evens out to 12 tasks each.
-- **Checkpoint numbering continues from Project 1** (M5–M9), so the git tags stay in one sequence.
+- **Ownership:** A owns 5 tasks and B owns 6. P2-00 (setup) and P2-12 are shared. Counting Project 1, it evens out to 12 tasks each.
+- **Checkpoint numbering continues from Project 1** (M5–M9), even though Project 1's M0–M4 tags live in its own repo.
 
 | | Project 2 pieces |
 |---|---|
@@ -16,25 +16,17 @@ Person A = `____` (GitHub `____`). Person B = `____` (GitHub `____`).
 - **Warm-up kata (Day 11 morning, both alone, then compare):** REINFORCE on a 3-armed bandit. This makes sure both people understand policy gradients, not just A.
 - **Interface contracts first:** agree on the signatures below at the start of Day 11 and commit them as stubs. Then nobody waits on the other person; you code against the stub until the real piece merges.
 
-## Prerequisites
-
-- The repo and environment from P0-01 (Project 1, M0) exist: Python 3.11+ venv, PyTorch, NumPy, Matplotlib, pytest, and `python -m pytest -q` green.
-- **If starting Project 2 on its own,** do that setup first:
-  1. `python -m venv .venv`
-  2. `source .venv/Scripts/activate` (Git Bash on Windows)
-  3. Install the packages, pin them in `requirements.txt`, and add one dummy test that passes.
-
 ### Interface contracts
 
 ```python
-# p2_negotiation/src/env.py
+# src/env.py
 class NegotiationEnv:
     def __init__(self, mode: str, K: int, delta: float, cap: int, first_mover: str | None): ...
     def reset(self, seed: int | None = None) -> dict:  # {"buyer": obs, "seller": obs}, plus whose turn
     def step(self, action: int) -> tuple[dict, dict, bool, dict]:  # obs, rewards {"buyer","seller"}, done, info
     def action_mask(self, role: str) -> np.ndarray:  # bool, length K + 2 (offers, accept, walk)
 
-# p2_negotiation/src/agents/base.py
+# src/agents/base.py
 class Agent:
     def act(self, obs: np.ndarray, mask: np.ndarray) -> int: ...
 ```
@@ -43,11 +35,12 @@ class Agent:
 
 | Working day | Stage | Ends with |
 |---|---|---|
+| Before 11 | P2-00 setup (any time once this repo exists) | |
 | 11–12 | Stage 1: environment + scripted agents | M5 |
 | 13–15 | Stage 2: REINFORCE vs. fixed opponents | M6 |
 | 16–17 | Stage 3: self-play + theory | M7 |
 | 18 | Stage 4: exploit | M8 |
-| 19–20 | Final write-up and repo polish (both projects) | M9 (`v1.0`) |
+| 19–20 | Final write-up and repo polish (both projects' repos) | M9 (`v1.0`) |
 
 ### Calendar (fill in once trip dates are known)
 
@@ -70,10 +63,22 @@ If only one person is available on a day, that person works on their own tasks; 
 
 Format: **ID: title (owner)**, then what it depends on, then acceptance criteria (AC). A task is done only when every AC box is checked, tests pass, and the other person has reviewed it.
 
+### Setup (before Day 11, both)
+
+**P2-00: Repo and environment (both)**
+Depends on: nothing. Same steps as Project 1's P0-01, done again in this repo.
+- [ ] Repo matches "Repo layout" below; the `P2_` docs are in `docs/`.
+- [ ] Python 3.11+ venv: `python -m venv .venv`, then `source .venv/Scripts/activate` (Git Bash on Windows).
+- [ ] PyTorch, NumPy, Matplotlib, and pytest installed and pinned in `requirements.txt`.
+- [ ] `.gitignore` covers `.venv/`, `.env`, `__pycache__/`, and checkpoints; `.env` is untracked (`git rm --cached .env`) and `.env-example` is committed.
+- [ ] Prettier set up the same way as Project 1 (`.prettierrc`, `.vscode/settings.json`).
+- [ ] `python -m pytest -q` runs one dummy test green for both people.
+- [ ] `README.md` has the setup steps.
+
 ### Stage 1: environment + scripted agents (Days 11–12)
 
 **P2-01: Negotiation environment, both modes (B)**
-Depends on: interface contracts.
+Depends on: P2-00, interface contracts.
 - [ ] Hand-scripted episodes with payoffs worked out on paper give the correct rewards in mode A and mode B, for both roles (tests).
 - [ ] Masks: no accept with no offer on the table; no walk-away in mode A (tests).
 - [ ] Episodes end on accept, walk-away, random closing (mode A), or the cap; reproducible from a seed (test).
@@ -151,8 +156,8 @@ Depends on: P2-10.
 
 **P2-12: Project 2 report and repo README (both)**
 Depends on: everything above.
-- [ ] `p2_negotiation/REPORT.md` with numbers and plots.
-- [ ] Root `README.md` presents both projects: one paragraph each, the key plot, and how to run.
+- [ ] `REPORT.md` with numbers and plots.
+- [ ] `README.md` presents Project 2 (one paragraph, the key plot, and how to run) and links to the Project 1 repo.
 - [ ] Resume bullet filled in (template in `P2_01`).
 - [ ] A fresh clone runs `python -m pytest -q` green.
 
@@ -171,7 +176,7 @@ Depends on: everything above.
 ## Git workflow
 
 - **Never push to `main` directly;** everything goes through a PR. Turn on branch protection if your GitHub plan allows it.
-- **Branches:** `p2/P2-01-env`, `p2/P2-04-reinforce`, and so on.
+- **Branches:** `<ID>-<slug>`, e.g. `P2-01-env`, `P2-04-reinforce`. No `p2/` prefix: this repo holds only Project 2.
 - **PR title:** `[P2-04] Policy network and REINFORCE`. The body lists the AC checkboxes from this file.
 - **Review:** the other person pulls the branch, runs the tests, reads all the code, and asks at least one question. The author answers before merge.
 - **Commit messages** end with the AI-use line from `P2_04`.
@@ -179,21 +184,22 @@ Depends on: everything above.
 
 ## Repo layout
 
+This repo (`hrothschild5/FloorFinder`) holds only Project 2, with the code at the repo root. Project 1 is in its own repo.
+
 ```
-<repo>/
+FloorFinder/
   README.md
+  REPORT.md
   requirements.txt
-  docs/                      # P1_ and P2_ docs + devlog.md
-  p1_gpt_break/              # Project 1 (see P1_03)
-  p2_negotiation/
-    configs/
-    src/
-      env.py  tournament.py  metrics.py  train.py  selfplay.py  exploit.py
-      agents/       base.py  scripted.py  reinforce.py
-      analysis/     rubinstein.py  plots.py
-    tests/
-    results/
-    REPORT.md
+  .env-example               # copy to .env (gitignored)
+  docs/                      # P2_ docs + devlog.md
+  configs/
+  src/
+    env.py  tournament.py  metrics.py  train.py  selfplay.py  exploit.py
+    agents/       base.py  scripted.py  reinforce.py
+    analysis/     rubinstein.py  plots.py
+  tests/
+  results/
 ```
 
 ## Cut list (apply in this order if trips take more time)

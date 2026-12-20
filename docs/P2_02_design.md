@@ -120,14 +120,14 @@ $$p(t) = p_{\text{start}} + (p_{\text{limit}} - p_{\text{start}})\left(\frac{t}{
 
 ## Deliverables
 
-- `p2_negotiation/` code with tests.
-- `p2_negotiation/results/` plots:
+- Code in `src/` with tests in `tests/`.
+- `results/` plots:
   1. training curves
   2. learned share vs. $\frac{1}{1+\delta}$ (and the unequal-$\delta$ version)
   3. cross-play heatmap
   4. mode B metrics vs. baselines
   5. exploitability before and after adversarial retraining
-- `p2_negotiation/REPORT.md` with numbers, plus a resume bullet (template in `P2_01_overview.md`).
+- `REPORT.md` with numbers, plus a resume bullet (template in `P2_01_overview.md`).
 
 ## Pitfalls
 

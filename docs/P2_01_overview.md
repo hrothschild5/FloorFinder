@@ -10,7 +10,7 @@
 ## Timeline
 
 - **Whole break:** Sat Dec 19, 2026 → Tue Jan 19, 2027. Trips TBD; map them in the calendar in `P2_03`.
-- **Project 1** (break a tiny GPT) runs first, on working days 1–10, including the shared repo setup on day 1.
+- **Project 1** (break a tiny GPT) runs first, on working days 1–10, in its own repo with its own `P1_` docs. This repo holds Project 2 only and gets its own setup (P2-00 in `P2_03`).
 - **Project 2:** working days 11–20. Days 19–20 are the final write-up for both projects.
 - **If trips take more time:** the cut list in `P2_03` gets Project 2 down to about 7.5 working days.
 - **Why second:** it reuses the PyTorch and training-loop skills from Project 1. Both people work on both projects.
@@ -45,6 +45,7 @@ Target topics: ML, AI (the two we care most about), cybersecurity, quantum compu
 | Dec 19 | Both people work on both projects, split within each | Maximizes learning; the explain-back rule makes sure each person understands the other's half |
 | Dec 19 | Two environment modes: complete information (theory check) and incomplete information (realistic) | Mode A has an exact answer key; mode B is closer to real haggling |
 | Dec 19 | **Dropped:** ML bot that lowballs real people on Facebook Marketplace | Breaks Meta's terms (scraping, automated messages) and manipulates real people. Replaced by the simulated market in this project |
+| Dec 20 | Project 2 in its own repo (FloorFinder), separate from Project 1; code at the repo root | Each repo holds one project, so paths and branch names need no `p2_` or `p2/` prefix |
 
 ## Parked ideas (so future chats don't re-pitch them from scratch)
 

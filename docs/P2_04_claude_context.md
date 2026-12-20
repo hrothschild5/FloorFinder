@@ -11,8 +11,8 @@ Give this file to any new Claude chat about Project 2 (or add it to a Claude pro
   - Self-play with an opponent pool, checked against Rubinstein's $\frac{1}{1+\delta}$.
   - Exploit phase against a frozen seller, then adversarial retraining.
   - All simulated; no real people.
-- **Design:** `P2_02_design.md`. **Tasks** (IDs P2-01 … P2-12, owners, acceptance criteria) and **checkpoints** M5–M9: `P2_03_team_split_and_checkpoints.md`. **Goals, decisions, learning rules:** `P2_01_overview.md`.
-- **Project 1** (break a tiny GPT) came first on days 1–10 and has separate `P1_` docs; the repo setup (P0-01) happened there.
+- **Design:** `P2_02_design.md`. **Tasks** (IDs P2-00 … P2-12, owners, acceptance criteria) and **checkpoints** M5–M9: `P2_03_team_split_and_checkpoints.md`. **Goals, decisions, learning rules:** `P2_01_overview.md`.
+- **Project 1** (break a tiny GPT) came first on days 1–10, in a **separate repo** with its own `P1_` docs. This repo holds only Project 2, with code at the repo root (`src/`, `tests/`, `configs/`, `results/`): there is no `p1_gpt_break/` or `p2_negotiation/` folder and no `p2/` branch prefix. Its setup is task P2-00.
 - **Dev setup:** Windows 11 + Git Bash, Python 3.11+, PyTorch; CPU is enough.
 
 ## Rules for Claude in this project
@@ -30,21 +30,21 @@ Paste this block into the Project 2 Claude project's instructions. Each teammate
 
 ```
 ## coding-workflow settings
-- Repo and stack: <owner>/<repo> (TBD; same repo as Project 1). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Dev: Windows 11 + Git Bash; CPU is enough.
+- Repo and stack: hrothschild5/FloorFinder (Project 2 only; Project 1 is in a separate repo). Python 3.11+, PyTorch 2.x, NumPy, Matplotlib, pytest. Dev: Windows 11 + Git Bash; CPU is enough.
 - Me: <NAME> (GitHub: <HANDLE>)
 - Team: Person A = <NAME> (<HANDLE>); Person B = <NAME> (<HANDLE>). Task owners are listed in docs/P2_03_team_split_and_checkpoints.md.
 - Team rules:
   - Tutor mode by default: use /code <ID> --guide (we write the code). Use /task <ID> --skeleton for skeletons. Full Claude-written code only when the task owner explicitly says so.
-  - No direct pushes to main. Branches: p2/<ID>-<slug>. PR title: [<ID>] <title>.
+  - No direct pushes to main. Branches: <ID>-<slug> (e.g. P2-01-env; no p2/ prefix). PR title: [<ID>] <title>.
   - Every PR is reviewed by the other teammate. Explain-back: the author answers 3 questions before merge.
   - Tag each merge checkpoint (m5-env ... v1.0) using the protocol in docs/P2_03.
 - AI-use commit line: AI-use: Claude used as tutor/reviewer only; code written by <NAME>.
-- Key components: p2_negotiation/src/{env,tournament,metrics,train,selfplay,exploit}.py; p2_negotiation/src/agents/{base,scripted,reinforce}.py; p2_negotiation/src/analysis/{rubinstein,plots}.py; p2_negotiation/configs/
+- Key components (all at the repo root): src/{env,tournament,metrics,train,selfplay,exploit}.py; src/agents/{base,scripted,reinforce}.py; src/analysis/{rubinstein,plots}.py; configs/; tests/; results/; REPORT.md
 - Run and test commands: python -m pytest -q (others TBD; update once the training scripts exist).
 - File map:
   - docs/P2_01_overview.md: goals, timeline, decision log, learning rules
   - docs/P2_02_design.md: design (env modes, scripted agents, REINFORCE, self-play, Rubinstein check, exploit)
-  - docs/P2_03_team_split_and_checkpoints.md: BACKLOG (IDs P2-01 ... P2-12, owners, dependencies, acceptance criteria), interface contracts, checkpoints M5–M9, git workflow, cut list
+  - docs/P2_03_team_split_and_checkpoints.md: BACKLOG (IDs P2-00 ... P2-12, owners, dependencies, acceptance criteria), interface contracts, checkpoints M5–M9, git workflow, cut list
 ```
 
 ## Handy prompts for future chats
